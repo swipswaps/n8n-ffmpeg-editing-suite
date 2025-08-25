@@ -1,0 +1,35 @@
+version: '3.7'
+
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    restart: always
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - NODE_ENV=development
+
+      # --- SECURITY: ENCRYPTION KEY ---
+      # Set a secure encryption key to protect your credentials.
+      # 1. Run the following command in your terminal to generate a secure key:
+      #    openssl rand -hex 16
+      # 2. Copy the 32-character string that the command outputs.
+      # 3. Uncomment the line below and paste your new key.
+      # IMPORTANT: Once set, DO NOT change this key. If you lose it or change it,
+      # your existing n8n credentials will be unrecoverable.
+      - N8N_ENCRYPTION_KEY=02ef8ae82c04bd3c075f3fc06e13aac2
+
+      # --- FEATURES: LICENSE KEY ---
+      # Paste the license key from your n8n registration email here to unlock paid features.
+      - N8N_LICENSE_KEY=251c1f40-6256-4411-bb5a-5255c6ee0a85
+
+      # - GENERIC_TIMEZONE=Europe/Berlin
+      # - WEBHOOK_TUNNEL_URL=https://n8n.example.com/
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  n8n_data:

@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark video editing theme */
+    --background: 210 11% 10%;
+    --background-surface: 210 11% 15%;
+    --background-elevated: 210 11% 18%;
+    --foreground: 210 11% 93%;
+    
+    /* Video editing specific surfaces */
+    --card: 210 11% 15%;
+    --card-foreground: 210 11% 93%;
+    --card-elevated: 210 11% 18%;
+    
+    /* Professional accent colors */
+    --primary: 210 100% 56%;
+    --primary-hover: 210 100% 60%;
+    --primary-foreground: 210 11% 10%;
+    
+    --secondary: 210 11% 22%;
+    --secondary-hover: 210 11% 25%;
+    --secondary-foreground: 210 11% 93%;
+    
+    /* Media and timeline colors */
+    --accent: 45 93% 58%;
+    --accent-hover: 45 93% 62%;
+    --accent-foreground: 210 11% 10%;
+
+    --destructive: 0 63% 40%;
+    --destructive-foreground: 210 11% 93%;
+
+    --success: 140 60% 40%;
+    --success-foreground: 210 11% 93%;
+    
+    /* General UI elements */
+    --border: 210 11% 25%;
+    --input: 210 11% 22%;
+    --ring: 210 100% 56%;
+    
+    --muted: 210 11% 22%;
+    --muted-foreground: 210 11% 65%;
+    
+    --popover: 210 11% 10%;
+    --popover-foreground: 210 11% 93%;
+    
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
